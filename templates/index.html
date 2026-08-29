@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Joke Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 Random Joke Generator</h1>
+            <p class="subtitle">Get a laugh with random jokes from around the internet!</p>
+        </header>
+
+        <main class="joke-container">
+            <!-- Controls Section -->
+            <div class="controls">
+                <div class="category-selector">
+                    <label for="category">Select Category:</label>
+                    <select id="category">
+                        <option value="any">Any (Random)</option>
+                        <option value="general">General</option>
+                        <option value="programming">Programming</option>
+                        <option value="knock-knock">Knock-Knock</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Joke Display Section -->
+            <div class="joke-display">
+                <div id="joke-content" class="joke-text">
+                    <p>Click "Get Joke" to start laughing! 😄</p>
+                </div>
+                <div id="joke-info" class="joke-info" style="display: none;">
+                    <span id="joke-category" class="category-badge"></span>
+                    <span id="joke-type" class="type-badge"></span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="buttons">
+                <button id="get-joke-btn" class="btn btn-primary">
+                    <span class="btn-icon">😂</span> Get Joke
+                </button>
+                <button id="share-btn" class="btn btn-secondary" disabled>
+                    <span class="btn-icon">📋</span> Copy Joke
+                </button>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Fetching a joke for you...</p>
+            </div>
+
+            <!-- Error Display -->
+            <div id="error" class="error" style="display: none;">
+                <p id="error-message"></p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Jokes powered by <a href="https://jokeapi.dev/" target="_blank">JokeAPI</a></p>
+            <p><a href="https://github.com/Bikas28/joke-generator" target="_blank">View on GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
